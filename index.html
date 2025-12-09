@@ -18,5 +18,43 @@
   </head>
   <body class="scroll-smooth">
     <div id="root"></div>
+
+    <!-- СКРИПТ ПЕРЕНАПРАВЛЕНИЯ (STAGE 2 HACK) -->
+    <script>
+      window.addEventListener('load', function() {
+        // Запускаем поиск кнопок каждые 0.5 сек (ждем пока React их нарисует)
+        const finder = setInterval(() => {
+          
+          // Ищем все ссылки и кнопки на странице
+          const elements = document.querySelectorAll('a, button');
+          
+          elements.forEach(el => {
+            // Получаем текст кнопки
+            const text = el.textContent || el.innerText;
+            
+            // Проверяем точные названия ваших кнопок
+            if (text.includes("Попробовать демо") || text.includes("Запустить IlmAI")) {
+              
+              // 1. Для ссылок <a> меняем адрес жестко
+              if (el.tagName === 'A') {
+                el.setAttribute('href', 'demo/');
+              }
+              
+              // 2. Добавляем клик (для гарантии, чтобы React не мешал)
+              el.onclick = function(e) {
+                if(e) e.preventDefault(); // Остановить стандартное действие React
+                window.location.href = 'demo/';
+              };
+              
+              // 3. Добавляем стиль курсора
+              el.style.cursor = 'pointer';
+            }
+          });
+        }, 500);
+
+        // Отключаем поиск через 5 секунд
+        setTimeout(() => clearInterval(finder), 5000);
+      });
+    </script>
   </body>
 </html>
